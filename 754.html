@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسه خدمات نظافتی آیسا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset و تنظیمات پایه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c7fb8;
+            --secondary-color: #7fcdbb;
+            --accent-color: #edf8b1;
+            --text-color: #333;
+            --light-color: #f9f9f9;
+            --dark-color: #1a1a2e;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* استایل هدر */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* منوی همبرگری برای موبایل */
+        .menu-toggle {
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background-color: var(--dark-color);
+            transition: right 0.3s ease;
+            z-index: 1001;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        nav.active {
+            right: 0;
+        }
+        
+        .close-menu {
+            font-size: 1.5rem;
+            color: white;
+            text-align: left;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 0;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .submenu {
+            list-style: none;
+            padding-right: 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .submenu.active {
+            max-height: 500px;
+        }
+        
+        .submenu li {
+            border-bottom: none;
+        }
+        
+        .submenu a {
+            font-size: 0.95rem;
+            padding: 8px 0;
+            color: #ccc;
+        }
+        
+        /* استایل بخش اصلی */
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            font-size: 1.5rem;
+        }
+        
+        /* استایل صفحه اصلی */
+        .hero {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://via.placeholder.com/600x400?text=Aisa+Cleaning+Services');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            max-width: 90%;
+        }
+        
+        .cta-button {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .service-card-content {
+            padding: 15px;
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* استایل فرم سفارش */
+        .order-form {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* استایل FAQ */
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background-color: #f5f5f5;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .faq-answer {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 15px;
+        }
+        
+        /* استایل فوتر */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            margin-bottom: 20px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-info i {
+            margin-left: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* استایل برای دکمه بازگشت به بالا */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 999;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+        }
+        
+        /* استایل بخش استخدام */
+        .job-application {
+            display: grid;
+            gap: 15px;
+        }
+        
+        /* استایل بخش نظرات */
+        .testimonials {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .testimonial {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary-color);
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            margin-top: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* استایل بخش درباره ما */
+        .about-content {
+            line-height: 1.8;
+        }
+        
+        .about-content p {
+            margin-bottom: 15px;
+        }
+        
+        /* استایل بخش تماس با ما */
+        .contact-methods {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .contact-method i {
+            font-size: 1.5rem;
+            margin-left: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* رسپانسیو */
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+            
+            nav {
+                position: static;
+                width: auto;
+                height: auto;
+                background-color: transparent;
+                padding: 0;
+            }
+            
+            .nav-links {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin-bottom: 0;
+                margin-left: 20px;
+                border-bottom: none;
+                position: relative;
+            }
+            
+            .nav-links a {
+                padding: 5px 0;
+            }
+            
+            .submenu {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background-color: var(--dark-color);
+                width: 250px;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 10px 0;
+            }
+            
+            .submenu li {
+                margin-left: 0;
+            }
+            
+            .submenu a {
+                padding: 8px 20px;
+            }
+            
+            .close-menu {
+                display: none;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .order-form {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .form-group-full {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>آیسا <span>درخشش تمیزی، اعتبار همیشگی</span></h1>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- منو -->
+    <nav>
+        <div class="close-menu">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">صفحه اصلی</a></li>
+            <li><a href="#about">درباره ما</a></li>
+            <li>
+                <a href="#services">خدمات <i class="fas fa-chevron-down"></i></a>
+                <ul class="submenu">
+                    <li><a href="#service1">نظافت حرفه‌ای منزل</a></li>
+                    <li><a href="#service2">نظافت تخصصی واحدهای نوساز</a></li>
+                    <li><a href="#service3">نظافت محل کار</a></li>
+                    <li><a href="#service4">نظافت راه پله پارکینگ و مشاعات</a></li>
+                    <li><a href="#service5">نظافت مطب پزشکان و کلینیک‌های درمانی</a></li>
+                    <li><a href="#service6">نظافت واحدهای تخلیه شده</a></li>
+                    <li><a href="#service7">نظافت واحدهای تازه تعمیر شده</a></li>
+                    <li><a href="#service8">چیدمان و جمع آوری وسایل منزل</a></li>
+                    <li><a href="#service9">همراه بیمار در بیمارستان</a></li>
+                    <li><a href="#service10">پرستاری از افراد سالمند</a></li>
+                    <li><a href="#service11">نگهداری از کودکان</a></li>
+                    <li><a href="#service12">پذیرایی از مجالس</a></li>
+                    <li><a href="#service13">سرویس و نصب وسایل تاسیساتی</a></li>
+                </ul>
+            </li>
+            <li><a href="#portfolio">نمونه کار</a></li>
+            <li><a href="#contact">راه‌های ارتباطی</a></li>
+            <li><a href="#order">سفارش آنلاین</a></li>
+            <li><a href="#employment">استخدام</a></li>
+            <li><a href="#testimonials">نظرات و پیشنهادات</a></li>
+            <li><a href="#faq">سوالات متداول</a></li>
+        </ul>
+    </nav>
+
+    <!-- محتوای اصلی -->
+    <main>
+        <!-- صفحه اصلی -->
+        <section id="home">
+            <div class="hero">
+                <h1>مؤسسه خدمات نظافتی آیسا</h1>
+                <p>ارائه خدمات نظافتی و مراقبتی با بالاترین کیفیت و استانداردهای بین‌المللی</p>
+                <button class="cta-button">سفارش آنلاین خدمات</button>
+            </div>
+            
+            <h2>خدمات ما</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x200?text=Home+Cleaning" alt="نظافت منزل">
+                    <div class="service-card-content">
+                        <h3>نظافت حرفه‌ای منزل</h3>
+                        <p>نظافت کامل و تخصصی منازل با استفاده از تجهیزات پیشرفته و مواد شوینده استاندارد</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x200?text=Office+Cleaning" alt="نظافت محل کار">
+                    <div class="service-card-content">
+                        <h3>نظافت محل کار</h3>
+                        <p>نظافت محیط‌های اداری و تجاری با حفظ استانداردهای بهداشتی و زیبایی</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x200?text=Elderly+Care" alt="پرستاری سالمندان">
+                    <div class="service-card-content">
+                        <h3>پرستاری از سالمندان</h3>
+                        <p>ارائه خدمات مراقبتی و پرستاری از سالمندان با کادر مجرب و دلسوز</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- درباره ما -->
+        <section id="about">
+            <h2>درباره ما</h2>
+            <div class="about-content">
+                <p>مؤسسه خدمات نظافتی آیسا با شماره ثبت 38643، با بیش از یک دهه تجربه در زمینه ارائه خدمات نظافتی و مراقبتی، همواره کوشیده است تا با بهره‌گیری از نیروهای متخصص و استفاده از تجهیزات مدرن، رضایت کامل مشتریان خود را جلب نماید.</p>
+                <p>ماموریت ما ارائه خدمات با کیفیت و استانداردهای بین‌المللی است که باعث ایجاد محیطی پاک، سالم و دلپذیر برای زندگی و کار می‌شود. تیم ما متشکل از کارشناسان مجرب و آموزش دیده است که با دقت و توجه به جزئیات، خدمات متنوعی را به مشتریان ارائه می‌دهند.</p>
+                <p>اعتماد مشتریان بزرگترین سرمایه ماست و ما همواره در تلاشیم تا با بهبود مستمر کیفیت خدمات، این اعتماد را حفظ و تقویت کنیم.</p>
+            </div>
+        </section>
+
+        <!-- خدمات -->
+        <section id="services">
+            <h2>خدمات ما</h2>
+
+  
+            <div id="service1" class="service-detail">
+                <h3>نظافت حرفه‌ای منزل</h3>
+                <div class="service-description">
+                    <p>خدمات نظافت حرفه‌ای منزل مؤسسه آیسا با بهره‌گیری از جدیدترین تجهیزات و مواد شوینده استاندارد، محیطی پاک و سالم را برای شما به ارمغان می‌آورد.</p>
+                    <p>تیم متخصص ما با دقت و توجه به جزئیات، تمامی بخش‌های منزل از جمله اتاق‌ها، آشپزخانه، سرویس بهداشتی، پذیرایی و سایر فضاها را به طور کامل نظافت می‌کند.</p>
+                    <p>ما از روش‌های علمی و استاندارد برای نظافت سطوح مختلف استفاده می‌کنیم تا علاوه بر پاکیزگی، سلامت ساکنین نیز تضمین شود.</p>
+                    <p>مواد شوینده مورد استفاده ما کاملاً بی‌خطر و سازگار با محیط زیست هستند و برای کودکان و افراد حساس مشکلی ایجاد نمی‌کنند.</p>
+                    <p>خدمات نظافت منزل آیسا شامل شستشوی کف‌ها، گردگیری کامل، نظافت پنجره‌ها، نظافت آشپزخانه و لوازم آن می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 2 -->
+            <div id="service2" class="service-detail">
+                <h3>نظافت تخصصی واحدهای نوساز</h3>
+                <div class="service-description">
+                    <p>واحدهای نوساز پس از اتمام عملیات ساختمانی، معمولاً دارای گرد و غبار و بقایای مصالح ساختمانی هستند.</p>
+                    <p>نظافت تخصصی این واحدها نیاز به دانش فنی و تجهیزات ویژه دارد که مؤسسه آیسا این خدمات را ارائه می‌دهد.</p>
+                    <p>ما با استفاده از دستگاه‌های مکنده صنعتی، گرد و غبار ناشی از عملیات ساختمانی را به طور کامل removal می‌کنیم.</p>
+                    <p>سطوح مختلف از جمله کف، دیوارها، سقف و پنجره‌ها به دقت نظافت و پاکسازی می‌شوند.</p>
+                    <p>برای نظافت واحدهای نوساز از مواد شوینده مخصوص استفاده می‌کنیم که باعث درخشش سطوح می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 3 -->
+            <div id="service3" class="service-detail">
+                <h3>نظافت محل کار</h3>
+                <div class="service-description">
+                    <p>محیط کار پاک و منظم تأثیر مستقیمی بر بهره‌وری و روحیه کارکنان دارد.</p>
+                    <p>مؤسسه آیسا خدمات تخصصی نظافت محیط‌های کاری شامل ادارات، شرکت‌ها و کارگاه‌ها را ارائه می‌دهد.</p>
+                    <p>نظافت میزهای کار، کابینت‌ها و قفسه‌ها با دقت و حساسیت بالا انجام می‌شود.</p>
+                    <p>گردگیری تجهیزات اداری و الکترونیکی با رعایت نکات فنی و ایمنی انجام می‌شود.</p>
+                    <p>شستشوی کف‌ها با دستگاه‌های پیشرفته و مواد شوینده مخصوص انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 4 -->
+            <div id="service4" class="service-detail">
+                <h3>نظافت راه پله پارکینگ و مشاعات</h3>
+                <div class="service-description">
+                    <p>نظافت مشاعات ساختمان از جمله راه پله، پارکینگ و محوطه از خدمات تخصصی مؤسسه آیسا است.</p>
+                    <p>این خدمات برای حفظ بهداشت عمومی و زیبایی محیط ساختمان بسیار حائز اهمیت است.</p>
+                    <p>شستشوی کامل راه پله‌ها، پاگردها و نرده‌ها با مواد شوینده مخصوص انجام می‌شود.</p>
+                    <p>نظافت پارکینگ شامل جارو و شستشوی کامل کف و دیوارها می‌شود.</p>
+                    <p>برای محوطه ساختمان نیز خدمات نظافت و جمع‌آوری زباله ارائه می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 5 -->
+            <div id="service5" class="service-detail">
+                <h3>نظافت مطب پزشکان و کلینیک‌های درمانی</h3>
+                <div class="service-description">
+                    <p>نظافت و ضدعفونی مراکز درمانی نیاز به تخصص و دقت بسیار بالایی دارد.</p>
+                    <p>مؤسسه آیسا با بهره‌گیری از پرسنل آموزش دیده و مواد ضدعفونی کننده استاندارد، این خدمات را ارائه می‌دهد.</p>
+                    <p>نظافت کامل اتاق معاینه، پذیرش، سالن انتظار و سایر بخش‌ها انجام می‌شود.</p>
+                    <p>ضدعفونی سطوح پرتماس مانند دستگیره‌ها، میزها و تجهیزات پزشکی با دقت انجام می‌شود.</p>
+                    <p>دفع بهداشتی زباله‌های پزشکی مطابق با استانداردهای بهداشتی انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 6 -->
+            <div id="service6" class="service-detail">
+                <h3>نظافت واحدهای تخلیه شده</h3>
+                <div class="service-description">
+                    <p>واحدهای تخلیه شده معمولاً نیاز به نظافت کامل و عمیق دارند.</p>
+                    <p>مؤسسه آیسا خدمات تخصصی نظافت این واحدها را با بهترین کیفیت ارائه می‌دهد.</p>
+                    <p>حذف کامل لکه‌ها، گرد و غبار و آثار سکونت قبلی از خدمات ما است.</p>
+                    <p>نظافت کف، دیوارها، سقف، پنجره‌ها و کابینت‌ها به طور کامل انجام می‌شود.</p>
+                    <p>ضدعفونی کامل واحد برای آماده‌سازی جهت سکونت جدید انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 7 -->
+            <div id="service7" class="service-detail">
+                <h3>نظافت واحدهای تازه تعمیر شده</h3>
+                <div class="service-description">
+                    <p>پس از اتمام عملیات تعمیرات، واحدها نیاز به نظافت تخصصی دارند.</p>
+                    <p>مؤسسه آیسا با تجهیزات پیشرفته، آثار تعمیرات را به طور کامل پاک می‌کند.</p>
+                    <p>حذف گرد و غبار ناشی از عملیات ساختمانی و تعمیراتی انجام می‌شود.</p>
+                    <p>پاک کردن لکه‌های رنگ، سیمان و سایر مصالح از سطوح مختلف انجام می‌شود.</p>
+                    <p>نظافت نهایی و درخشش سطوح برای تحویل واحد به مالک انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 8 -->
+            <div id="service8" class="service-detail">
+                <h3>چیدمان و جمع آوری وسایل منزل</h3>
+                <div class="service-description">
+                    <p>خدمات چیدمان و سازماندهی وسایل منزل برای ایجاد فضایی منظم و دلباز ارائه می‌شود.</p>
+                    <p>متخصصان ما با توجه به اصول چیدمان و سلیقه شما، فضای منزل را مرتب می‌کنند.</p>
+                    <p>دسته‌بندی و چیدمان لوازم آشپزخانه، کمدها و قفسه‌ها انجام می‌شود.</p>
+                    <p>جمع‌آوری و دفع وسایل غیرضروری و بی‌استفاده انجام می‌شود.</p>
+                    <p>ایجاد سیستم ذخیره‌سازی بهینه برای استفاده بهتر از فضا انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 9 -->
+            <div id="service9" class="service-detail">
+                <h3>همراه بیمار در بیمارستان</h3>
+                <div class="service-description">
+                    <p>خدمات همراهی بیمار در بیمارستان برای رفع نیازهای بیماران و خانواده‌های آنان ارائه می‌شود.</p>
+                    <p>همراهان آموزش دیده ما در تمام مراحل درمان در کنار بیماران هستند.</p>
+                    <p>کمک در انجام امور شخصی بیمار و همراهی در انجام آزمایشات و процедуر پزشکی انجام می‌شود.</p>
+                    <p>هماهنگی با کادر درمانی و پیگیری روند درمان بیمار انجام می‌شود.</p>
+                    <p>پشتیبانی عاطفی و روحی از بیمار و خانواده وی در این دوره حساس انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 10 -->
+            <div id="service10" class="service-detail">
+                <h3>پرستاری از افراد سالمند</h3>
+                <div class="service-description">
+                    <p>خدمات پرستاری و مراقبت از سالمندان با حساسیت و دقت بالا ارائه می‌شود.</p>
+                    <p>پرستاران مجرب ما خدمات مراقبت شخصی، همراهی و پرستاری از سالمندان را ارائه می‌دهند.</p>
+                    <p>کمک در مصرف به موقع داروها و کنترل وضعیت سلامت سالمند انجام می‌شود.</p>
+                    <p>همراهی در انجام فعالیت‌های روزمره و حرکتی سالمند انجام می‌شود.</p>
+                    <p>پشتیبانی عاطفی و ایجاد محیطی امن و آرام برای سالمند انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 11 -->
+            <div id="service11" class="service-detail">
+                <h3>نگهداری از کودکان</h3>
+                <div class="service-description">
+                    <p>خدمات نگهداری و مراقبت از کودکان با مسئولیت کامل و دلسوزی ارائه می‌شود.</p>
+                    <p>مراقبان آموزش دیده ما از کودکان در غیاب والدین مراقبت می‌کنند.</p>
+                    <p>تهیه غذای سالم و کمک به تغذیه مناسب کودک انجام می‌شود.</p>
+                    <p>برنامه‌ریزی برای فعالیت‌های آموزشی و سرگرمی کودک انجام می‌شود.</p>
+                    <p>نظارت کامل بر ایمنی و سلامت کودک در تمام ساعات مراقبت انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 12 -->
+            <div id="service12" class="service-detail">
+                <h3>پذیرایی از مجالس</h3>
+                <div class="service-description">
+                    <p>خدمات پذیرایی و میزبانی مجالس با کیفیت عالی و سرویس‌دهی حرفه‌ای ارائه می‌شود.</p>
+                    <p>تیم پذیرایی ما برای مراسم مختلف از جمله عروسی، جشن‌ها و همایش‌ها خدمات ارائه می‌دهد.</p>
+                    <p>چیدمان و تزئین سالن مراسم مطابق با سلیقه و درخواست مشتری انجام می‌شود.</p>
+                    <p>سرویس‌دهی به مهمانان و مدیریت امور پذیرایی در طول مراسم انجام می‌شود.</p>
+                    <p>نظافت و جمع‌آوری پس از پایان مراسم به طور کامل انجام می‌شود.</p>
+                </div>
+            </div>
+            
+            <!-- خدمات 13 -->
+            <div id="service13" class="service-detail">
+                <h3>سرویس و نصب وسایل تاسیساتی منزل و محل کار</h3>
+                <div class="service-description">
+                    <p>خدمات سرویس، تعمیر و نصب تجهیزات تاسیساتی با کیفیت و تضمین انجام می‌شود.</p>
+                    <p>تکنسین‌های مجرب ما خدمات سرویس سیستم‌های گرمایشی و سرمایشی را ارائه می‌دهند.</p>
+                    <p>نصب و تعمیر آبگرمکن، پکیج و سایر تجهیزات تاسیساتی انجام می‌شود.</p>
+                    <p>رفع مشکلات لوله‌کشی و تعمیرات شیرآلات انجام می‌شود.</p>
+                    <p>بازدید دوره‌ای و سرویس پیشگیرانه سیستم‌های تاسیساتی انجام می‌شود.</p>
+                </div>
+            </div>
+        </section>
+            <!-- سایر خدمات به صورت مشابه اضافه می‌شوند -->
+        </section>
+
+        <!-- نمونه کار -->
+        <section id="portfolio">
+            <h2>نمونه کارها</h2>
+            <p>در این بخش می‌توانید نمونه‌هایی از پروژه‌های انجام شده توسط مؤسسه آیسا را مشاهده کنید.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x200?text=Project+1" alt="پروژه 1">
+                    <div class="service-card-content">
+                        <h3>نظافت مجتمع مسکونی نوساز</h3>
+                        <p>نظافت کامل یک مجتمع مسکونی 50 واحدی قبل از تحویل به ساکنین</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x200?text=Project+2" alt="پروژه 2">
+                    <div class="service-card-content">
+                        <h3>نظافت مطب دندانپزشکی</h3>
+                        <p>نظافت تخصصی و ضدعفونی مطب دندانپزشکی با رعایت استانداردهای بهداشتی</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://via.placeholder.com/300x200?text=Project+3" alt="پروژه 3">
+                    <div class="service-card-content">
+                        <h3>مراقبت از سالمند</h3>
+                        <p>ارائه خدمات مراقبتی و پرستاری به یک سالمند به مدت 6 ماه</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- راه‌های ارتباطی -->
+        <section id="contact">
+            <h2>راه‌های ارتباطی</h2>
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>تلفن تماس</h3>
+                        <p>09033891666 / 09033792666</p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>ایمیل</h3>
+                        <p>aisa.co1666@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>آدرس</h3>
+                        <p>کرمانشاه، مسکن، چهارراه مطهری</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://rubika.ir/aisa_co" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://tme/aisa_co" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://eitaa.com/aisa_co" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://wa.me/message/Y3FUJRUNQRYEP1" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </section>
+
+        <!-- سفارش آنلاین -->
+        <section id="order">
+            <h2>سفارش آنلاین خدمات</h2>
+            <form class="order-form">
+                <div class="form-group">
+                    <label for="name">نام و نام خانوادگی</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">شماره تماس</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">نوع خدمت مورد نیاز</label>
+                    <select id="service" required>
+                        <option value="">انتخاب کنید</option>
+                        <option value="home_cleaning">نظافت حرفه‌ای منزل</option>
+                        <option value="new_building">نظافت تخصصی واحدهای نوساز</option>
+                        <option value="office_cleaning">نظافت محل کار</option>
+                        <option value="common_areas">نظافت راه پله پارکینگ و مشاعات</option>
+                        <option value="medical_cleaning">نظافت مطب پزشکان و کلینیک‌های درمانی</option>
+                        <option value="vacated_units">نظافت واحدهای تخلیه شده</option>
+                        <option value="renovated_units">نظافت واحدهای تازه تعمیر شده</option>
+                        <option value="home_organization">چیدمان و جمع آوری وسایل منزل</option>
+                        <option value="patient_companion">همراه بیمار در بیمارستان</option>
+                        <option value="elderly_care">پرستاری از افراد سالمند</option>
+                        <option value="child_care">نگهداری از کودکان</option>
+                        <option value="event_hosting">پذیرایی از مجالس</option>
+                        <option value="facility_services">سرویس و نصب وسایل تاسیساتی منزل و محل کار</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">تاریخ مورد نظر</label>
+                    <input type="text" id="date" placeholder="برای نمایش تاریخ کلیک کنید" readonly>
+                </div>
+                
+                <div class="form-group form-group-full">
+                    <label for="address">آدرس دقیق</label>
+                    <textarea id="address" required></textarea>
+                </div>
+                
+                <div class="form-group form-group-full">
+                    <label for="notes">توضیحات اضافی (اختیاری)</label>
+                    <textarea id="notes"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">ثبت سفارش</button>
+            </form>
+        </section>
+
+        <!-- استخدام -->
+        <section id="employment">
+            <h2>استخدام</h2>
+            <p>مؤسسه آیسا همواره به دنبال جذب نیروهای متعهد، باانگیزه و متخصص در زمینه خدمات نظافتی و مراقبتی است. اگر شما نیز علاقه‌مند به همکاری با ما هستید، فرم زیر را تکمیل کنید.</p>
+            
+            <form class="job-application">
+                <div class="form-group">
+                    <label for="applicant-name">نام و نام خانوادگی</label>
+                    <input type="text" id="applicant-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicant-phone">شماره تماس</label>
+                    <input type="tel" id="applicant-phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicant-email">ایمیل</label>
+                    <input type="email" id="applicant-email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="position">موقعیت شغلی مورد نظر</label>
+                    <select id="position" required>
+                        <option value="">انتخاب کنید</option>
+                        <option value="cleaner">نظافتچی</option>
+                        <option value="supervisor">ناظر نظافت</option>
+                        <option value="elderly_caregiver">مراقب سالمند</option>
+                        <option value="child_caregiver">مراقب کودک</option>
+                        <option value="patient_companion">همراه بیمار</option>
+                        <option value="event_staff">پرسنل پذیرایی</option>
+                        <option value="technician">تکنسین تجهیزات</option>
+                    </select>
+                </div>
+                
+                <div class="form-group form-group-full">
+                    <label for="experience">سوابق کاری و تجربیات (اختیاری)</label>
+                    <textarea id="experience"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">ارسال درخواست</button>
+            </form>
+        </section>
+
+        <!-- نظرات و پیشنهادات -->
+        <section id="testimonials">
+            <h2>نظرات و پیشنهادات مشتریان</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"با تشکر از مؤسسه آیسا بابت خدمات عالی در نظافت منزل ما. پرسنل بسیار منظم، دقیق و خوش برخورد بودند و کار را در زمان تعیین شده به پایان رساندند. حتماً再次 از خدمات شما استفاده خواهم کرد."</p>
+                    <div class="testimonial-author">- خانم احمدی</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"خدمات مراقبت از سالمند مؤسسه آیسا واقعاً قابل تقدیر است. پرستار اعزام شده بسیار دلسوز، با تجربه و مسئولیت پذیر بود. خیالم از بابت مراقبت از مادرم راحت شد."</p>
+                    <div class="testimonial-author">- آقای حسینی</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"نظافت مطب ما توسط تیم آیسا انجام شد و نتیجه فوق‌العاده بود. نه تنها تمیز بود بلکه ضدعفونی کامل نیز انجام شده بود که در شرایط کنونی بسیار مهم است."</p>
+                    <div class="testimonial-author">- دکتر رضایی</div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">ثبت نظر یا پیشنهاد</h3>
+            <form>
+                <div class="form-group">
+                    <label for="feedback-name">نام شما</label>
+                    <input type="text" id="feedback-name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="feedback-contact">شماره تماس یا ایمیل (اختیاری)</label>
+                    <input type="text" id="feedback-contact">
+                </div>
+                
+                <div class="form-group form-group-full">
+                    <label for="feedback-message">نظر یا پیشنهاد شما</label>
+                    <textarea id="feedback-message" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">ارسال نظر</button>
+            </form>
+        </section>
+
+        <!-- سوالات متداول -->
+        <section id="faq">
+            <h2>سوالات متداول</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>هزینه خدمات نظافتی چگونه محاسبه می‌شود؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>هزینه خدمات بر اساس عوامل مختلفی از جمله متراژ محل، نوع خدمات درخواستی، میزان کثیفی، تعداد پرسنل مورد نیاز و زمان انجام کار محاسبه می‌شود. پس از دریافت درخواست، کارشناسان ما با مراجعه به محل، برآورد دقیق هزینه را ارائه می‌دهند.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>آیا مواد شوینده مورد استفاده شما بی‌خطر هستند؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>بله، تمامی مواد شوینده مورد استفاده ما استانداردهای بهداشتی را دارا بوده و برای انسان، حیوانات خانگی و محیط زیست بی‌خطر هستند. در صورت نیاز به استفاده از مواد شوینده خاص، حتماً از مشتریان سؤال می‌شود.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>آیا پرسنل شما آموزش دیده و دارای سابقه هستند؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>تمام پرسنل مؤسسه آیسا دارای آموزش‌های تخصصی در زمینه خدمات نظافتی و مراقبتی هستند و قبل از استخدام، سوابق آنان به دقت بررسی می‌شود. همچنین پرسنل به طور دوره‌ای تحت آموزش‌های تکمیلی قرار می‌گیرند.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>در صورت بروز آسیب به اموال در حین نظافت، چه اقداماتی انجام می‌شود؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>مؤسسه آیسا دارای بیمه مسئولیت مدنی است و در صورت بروز هرگونه آسیب ناشی از عملکرد پرسنل، خسارت وارده طبق مقررات بیمه جبران خواهد شد. البته با آموزش‌های دقیق و نظارت مستمر، احتمال چنین اتفاقاتی بسیار کم است.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>آیا امکان نظافت در ساعات خاصی از روز وجود دارد؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>بله، ما سعی می‌کنیم تا حد امکان با برنامه زمانی مشتریان هماهنگ شویم. در صورت نیاز به نظافت در ساعات خاص، می‌توانید در زمان ثبت سفارش این موضوع را ذکر کنید تا هماهنگی‌های لازم انجام شود.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>چه تضمینی برای کیفیت خدمات ارائه شده وجود دارد؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>ما کیفیت خدمات خود را تضمین می‌کنیم. در صورت عدم رضایت از هر بخش از خدمات ارائه شده، بلافاصله نسبت به رفع مشکل اقدام خواهیم کرد. همچنین نظرسنجی منظمی از مشتریان انجام می‌شود تا کیفیت خدمات به طور مستمر بهبود یابد.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> 09033891666 / 09033792666</p>
+                <p><i class="fas fa-envelope"></i> aisa.co1666@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> کرمانشاه، مسکن، چهارراه مطهری</p>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://rubika.ir/aisa_co" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://tme/aisa_co" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://eitaa.com/aisa_co" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://wa.me/message/Y3FUJRUNQRYEP1" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <div class="copyright">
+                <p>کلیه حقوق این وبسایت متعلق به مؤسسه خدمات نظافتی آیسا (شماره ثبت: 38643) می‌باشد.</p>
+                <p>شعار: آیسا - درخشش تمیزی، اعتبار همیشگی</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- دکمه بازگشت به بالا -->
+    <div class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // منوی موبایل
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+        const closeMenu = document.querySelector('.close-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            nav.classList.add('active');
+        });
+        
+        closeMenu.addEventListener('click', () => {
+            nav.classList.remove('active');
+        });
+        
+        // زیرمنوها
+        const serviceMenu = document.querySelector('.nav-links li:nth-child(3) a');
+        const submenu = document.querySelector('.submenu');
+        
+        serviceMenu.addEventListener('click', (e) => {
+            if (window.innerWidth < 768) {
+                e.preventDefault();
+                submenu.classList.toggle('active');
+            }
+        });
+        
+        // FAQ
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.classList.toggle('active');
+                
+                const icon = question.querySelector('i');
+                if (answer.classList.contains('active')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+        
+        // تاریخ شمسی
+        const dateInput = document.getElementById('date');
+        
+        dateInput.addEventListener('focus', () => {
+            // در اینجا می‌توان از کتابخانه‌های تاریخ شمسی مانند jalaali-js استفاده کرد
+            // برای سادگی، از تاریخ میلادی استفاده می‌کنیم
+            const today = new Date();
+            const formattedDate = today.toLocaleDateString('fa-IR');
+            dateInput.value = formattedDate;
+        });
+        
+        // دکمه بازگشت به بالا
+        const backToTop = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // اسکرول نرم برای لینک‌های داخلی
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // بستن منو در حالت موبایل
+                    if (window.innerWidth < 768) {
+                        nav.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+``
+    Hello, World!
+  </h1>
+</body>
+</html>
